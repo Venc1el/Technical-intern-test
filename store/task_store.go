@@ -20,14 +20,21 @@ func GetTaskByID(id int) *models.Task {
 	return nil
 }
 
-func AddTask(task models.Task) {
-	Tasks = append(Tasks, task)
+// menambahkan otomatisasi menambahkan Id yang awalnya dari user menjadi otomatis supaya tidak ada crash
+func AddTask(task models.Task) models.Task {
+    task.ID = len(Tasks) + 1
+    Tasks = append(Tasks, task)
+    return task  
 }
 
-func DeleteTask(id int) {
+//Manambahkan return agar function delete di task_handler berjalan lancar
+func DeleteTask(id int) bool {
 	for i, t := range Tasks {
 		if t.ID == id {
 			Tasks = append(Tasks[:i], Tasks[i+1:]...)
+			return true
 		}
 	}
+
+	return false
 }
